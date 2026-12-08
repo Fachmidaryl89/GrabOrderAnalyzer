@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Grab Order Analyzer</string>
+    <string name="accessibility_description">Membaca teks yang terlihat pada layar GrabDriver untuk membantu menghitung kelayakan order. Tidak menerima atau menolak order.</string>
+</resources>
