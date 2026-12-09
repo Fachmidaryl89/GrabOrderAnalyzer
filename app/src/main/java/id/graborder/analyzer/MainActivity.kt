@@ -31,10 +31,23 @@ class MainActivity : Activity() {
         loadCapturedOrder()
         updateDaily()
     }
-    override fun onResume() {
-        super.onResume()
-        if (::captureInfo.isInitialized) loadCapturedOrder()
+   
+override fun onResume() {
+    super.onResume()
+
+    loadDailyData()
+
+    if (::captureInfo.isInitialized) {
+        loadCapturedOrder()
+        updateDaily()
     }
+}
+
+private fun loadDailyData() {
+    dailyGross = prefs.getInt("gross", 0)
+    dailyOrders = prefs.getInt("orders", 0)
+}
+
     private fun buildUi() {
         val scroll = ScrollView(this)
         val layout = LinearLayout(this).apply {
