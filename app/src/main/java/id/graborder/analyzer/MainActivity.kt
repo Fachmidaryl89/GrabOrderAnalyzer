@@ -100,6 +100,9 @@ private fun loadDailyData() {
         parsed.fare?.let { fare.setText(it.toString()) }
         if (parsed.distancesKm.isNotEmpty()) pickup.setText(parsed.distancesKm[0].toString())
         if (parsed.distancesKm.size > 1) delivery.setText(parsed.distancesKm[1].toString())
+        parsed.minutes?.let {
+    minutes.setText(it.toString())
+        }
     }
     private fun analyzeOrder() {
         val f = fare.text.toString().toIntOrNull() ?: 0
